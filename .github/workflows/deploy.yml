@@ -1,0 +1,54 @@
+# Har safar main tarmog'iga kod yuklanganda saytni yig'adi va gh-pages tarmog'iga joylaydi.
+# Sayt manzili: https://<egasi>.github.io/<repozitoriy>/  (bu loyiha uchun: https://uzb-ramos.github.io/Portifoliy/)
+# Repozitoriy sozlamasi bir marta: Settings → Pages → Branch: gh-pages, / (root).
+name: Saytni joylash (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Paketlarni o'rnatish
+        run: npm ci
+
+      - name: Kodni tekshirish
+        run: npm run lint
+
+      - name: Saytni yig'ish
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          export BASE_PATH="/$repo/"
+          export SITE_URL="https://$owner.github.io/$repo/"
+          npm run build
+          # Ichki sahifa to'g'ridan ochilsa (masalan /projects), GitHub Pages 404.html beradi — u ham saytni ochadi
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - name: gh-pages tarmog'iga joylash
+        run: |
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sayt: ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/noto-serif";
+
+/* ---------------------------------------------------------------
+   Dizayn tokenlari
+   --------------------------------------------------------------- */
+@theme {
+  /* Palitra: grafit fon, to'q kulrang kartalar, sutdek oq matn, kumush / ko'k-po'lat aksent */
+  --color-ink: #0e1013;
+  --color-ink-2: #181b20;
+  --color-ink-3: #22262d;
+  --color-fg: #f2f4f7;
+  --color-fg-2: #c8ced6;
+  --color-muted: #98a1ac;
+  --color-faint: #7a838e;
+  --color-accent: #8fa1b3;
+  --color-accent-2: #a9b8c7;
+  --color-accent-3: #5d6f82;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif Variable", Georgia, "Times New Roman", serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100svh;
+    line-height: 1.6;
+    overflow-x: clip;
+    /* iPhone yotqizilganda (viewport-fit=cover) kontent "chelak" ostida qolmasin */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Uzun so'z tor ekranga sig'masa, ekrandan chiqib ketmasdan keyingi qatorga o'tadi */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  html:has(dialog[open]),
+  html[data-menu-open] {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .section-pad {
+    padding-block: clamp(5rem, 11vw, 9rem);
+  }
+
+  .h-section {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4.4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--color-fg);
+  }
+
+  .lede {
+    font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+    line-height: 1.65;
+    color: var(--color-muted);
+    max-width: 38rem;
+  }
+
+  /* Tugmalar */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.005em;
+    transition:
+      background-color 0.25s var(--ease-out-soft),
+      color 0.25s var(--ease-out-soft),
+      border-color 0.25s var(--ease-out-soft),
+      transform 0.25s var(--ease-out-soft);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    background: #b3c1cf;
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in oklab, var(--color-accent) 35%, transparent);
+    color: var(--color-accent);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-accent);
+    background: color-mix(in oklab, var(--color-accent) 8%, transparent);
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  /* Holat belgilari: to'liq doira = bilaman/tayyor, halqa = o'rganyapman, nuqtali = reja */
+  .mark {
+    display: inline-block;
+    flex: none;
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 999px;
+  }
+  .mark-solid {
+    background: var(--color-accent);
+  }
+  .mark-ring {
+    border: 1.5px solid var(--color-accent-2);
+  }
+  .mark-half {
+    border: 1.5px solid var(--color-accent);
+    background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
+  }
+  .mark-dotted {
+    border: 1.5px dashed var(--color-faint);
+  }
+
+  .card-surface {
+    background: color-mix(in oklab, var(--color-ink-2) 92%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 12%, transparent);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/*
+ * Sensorli ekranlarda (iPhone Safari) 16px dan kichik maydon bosilganda sahifa o'z-o'zidan kattalashib ketadi.
+ * Qatlamsiz qoida — Tailwind utility'laridan ustun turadi.
+ */
+@media (pointer: coarse) {
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  select {
+    min-height: 2.5rem;
+  }
+}
+
+/* Fixed elementlar body padding'ini olmaydi — safe-area'ni o'zlari hisobga oladi */
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
