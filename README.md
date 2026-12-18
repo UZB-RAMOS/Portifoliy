@@ -1,5 +1,9 @@
 # Javohirbek G‘iyosov — shaxsiy portfolio
 
+### 👉 [Saytni ochish: uzb-ramos.github.io/Portifoliy](https://uzb-ramos.github.io/Portifoliy/)
+
+[![Portfolio sayti](public/og-image.jpg)](https://uzb-ramos.github.io/Portifoliy/)
+
 Frontend dasturchi va AI muhandisligini o‘rganuvchining ikki tilli (o‘zbek / ingliz) portfolio sayti.
 Sayt bir necha sahifadan iborat. “Loyihalar” sahifasida 6 ta jonli demo bor: ular shu saytning o‘zida ochiladi,
 o‘rnatish yoki ro‘yxatdan o‘tishni talab qilmaydi.
