@@ -13,12 +13,12 @@ import type { Project } from './types'
  *
  * Yangi loyiha qo'shish: shu ro'yxatga yangi obyekt qo'shing (namuna sifatida pastdagilardan birini nusxalang).
  * links.github / links.demo faqat haqiqiy, ochiq havola bo'lsa to'ldiriladi — aks holda tugma chiqmaydi.
- * Rasm qo'shish: faylni public/projects/ ga qo'ying va cover: { kind: 'image', image: { src: '/projects/fayl.webp', alt: {...} } }
+ * Rasm qo'shish: faylni public/covers/ ga qo'ying va cover: { kind: 'image', image: { src: '/covers/fayl.webp', alt: {...} } }
  */
 export const projects: Project[] = [
   /* ------------------------------------------------------------------
      Jonli demolar — shu saytning ichida ishlaydi (src/demos/*).
-     Skrinshotlar haqiqiy: demo sahifasidan olingan (public/projects/*.webp).
+     Skrinshotlar haqiqiy: demo sahifasidan olingan (public/covers/*.webp).
      ------------------------------------------------------------------ */
   {
     id: 'lotin-kirill',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/lotin-kirill.webp',
+        src: '/covers/lotin-kirill.webp',
         alt: { uz: 'Lotin ⇄ Kirill o‘girgichi: chapda lotincha matn, o‘ngda kirillcha natija', en: 'Latin ⇄ Cyrillic converter: Latin text on the left, the Cyrillic result on the right' },
       },
     },
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/jovo-lite.webp',
+        src: '/covers/jovo-lite.webp',
         alt: { uz: 'JOVO Lite: ikki varaq o‘rtasidagi yozishma va onlayn ro‘yxati', en: 'JOVO Lite: a conversation between two tabs and the online list' },
       },
     },
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/tarkib.webp',
+        src: '/covers/tarkib.webp',
         alt: { uz: 'Tarkib: futbol maydonida 4-3-3 sxemasidagi o‘n bir o‘yinchi', en: 'Tarkib: eleven players in a 4-3-3 formation on a football pitch' },
       },
     },
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/algoritmlar.webp',
+        src: '/covers/algoritmlar.webp',
         alt: { uz: 'Algoritmlar ichidan: saralanayotgan ustunlar va hisoblagichlar', en: 'Algoritmlar ichidan: bars being sorted, with counters' },
       },
     },
@@ -248,7 +248,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/token-lab.webp',
+        src: '/covers/token-lab.webp',
         alt: { uz: 'Token laboratoriyasi: tokenlarga bo‘lingan o‘zbekcha matn va tokenlar soni grafigi', en: 'Token lab: Uzbek text split into tokens, with a chart of the token count' },
       },
     },
@@ -430,7 +430,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/toshkent-night.webp',
+        src: '/covers/toshkent-night.webp',
         alt: {
           uz: 'Toshkent Sarguzashti: tungi chorrahada farasi yoniq avtomobil va HUD',
           en: 'Toshkent Sarguzashti: a car with headlights on at a night-time crossroads, with the HUD',
@@ -439,15 +439,15 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: '/projects/toshkent-street.webp',
+        src: '/covers/toshkent-street.webp',
         alt: { uz: 'O‘yinchi shahar ko‘chasida', en: 'The player on a city street' },
       },
       {
-        src: '/projects/toshkent-store.webp',
+        src: '/covers/toshkent-store.webp',
         alt: { uz: 'Do‘kon va xarid oynasi', en: 'The shop and purchase window' },
       },
       {
-        src: '/projects/toshkent-menu.webp',
+        src: '/covers/toshkent-menu.webp',
         alt: { uz: 'Asosiy menyu', en: 'The main menu' },
       },
     ],
@@ -606,7 +606,7 @@ export const projects: Project[] = [
     cover: {
       kind: 'image',
       image: {
-        src: '/projects/task-manager.webp',
+        src: '/covers/task-manager.webp',
         alt: { uz: 'JAVOHIR Task Manager: uch ustunli kanban doska va render hisoblagichlari', en: 'JAVOHIR Task Manager: a three-column kanban board with render counters' },
       },
     },

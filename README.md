@@ -73,7 +73,7 @@ Yangi demo qo‘shish:
 2. `src/demos/registry.ts` ga `lazy(() => import(...))` qo‘shing.
 3. `src/content/projectGroups.ts` dagi `DEMO_ORDER` ga `id` ni yozing.
 4. `src/content/projects.ts` ga `status: 'demo'` va `links: { demo: '/demo/<id>' }` bilan loyiha qo‘shing.
-5. Muqova uchun demoning haqiqiy skrinshotini `public/projects/<id>.webp` ga qo‘ying (1280×800).
+5. Muqova uchun demoning haqiqiy skrinshotini `public/covers/<id>.webp` ga qo‘ying (1280×800).
 
 ## Ma’lumotlarni o‘zgartirish
 
@@ -122,8 +122,8 @@ Hamkorlik holatini ko‘rsatish uchun `availability` maydoniga matn yozing (hozi
 Muqova:
 
 ```ts
-// Haqiqiy skrinshot bo‘lsa — public/projects/ ga .webp qo‘ying
-cover: { kind: 'image', image: { src: '/projects/rasm.webp', alt: { uz: '...', en: '...' } } },
+// Haqiqiy skrinshot bo‘lsa — public/covers/ ga .webp qo‘ying
+cover: { kind: 'image', image: { src: '/covers/rasm.webp', alt: { uz: '...', en: '...' } } },
 
 // Skrinshot bo‘lmasa — bezak sifatidagi kontur rasm (seed — istalgan son)
 cover: { kind: 'contour', seed: 42, icon: 'bot' },
@@ -201,5 +201,5 @@ src/
   i18n/             til konteksti
   hooks/            media so‘rovlar, sahifa sarlavhasi
 scripts/portrait/   fonsiz portret va ulashish rasmi skripti
-public/projects/    loyiha muqovalari (demolarning haqiqiy skrinshotlari)
+public/covers/      loyiha muqovalari (demolarning haqiqiy skrinshotlari)
 ```
