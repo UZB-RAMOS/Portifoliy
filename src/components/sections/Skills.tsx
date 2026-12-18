@@ -5,6 +5,7 @@ import { skillGroups } from '../../content/skills'
 import type { SkillGroup } from '../../content/types'
 import { ui } from '../../content/ui'
 import { useLang } from '../../i18n/useLang'
+import { Slide } from '../../motion/Stage'
 import { Icon } from '../ui/icons'
 import { markFor } from '../ui/marks'
 import { SectionHeader } from '../ui/SectionHeader'
@@ -32,9 +33,11 @@ export function Skills() {
             </ul>
           }
         />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="enter-cols grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
-            <SkillCard key={group.id} group={group} />
+            <Slide key={group.id} innerClassName="h-full">
+              <SkillCard group={group} />
+            </Slide>
           ))}
         </div>
       </div>
@@ -50,7 +53,7 @@ function SkillCard({ group }: { group: SkillGroup }) {
 
   return (
     <article
-      className={`flex flex-col rounded-[1.25rem] p-6 sm:p-7 transition-colors ${
+      className={`flex h-full flex-col rounded-[1.25rem] p-6 sm:p-7 transition-colors ${
         learningOnly
           ? 'border border-dashed border-accent/25 bg-transparent hover:border-accent/45'
           : 'card-surface hover:border-accent/30'

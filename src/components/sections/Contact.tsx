@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { profile } from '../../content/profile'
 import { ui } from '../../content/ui'
 import { useLang } from '../../i18n/useLang'
+import { Enter, Stage, Words } from '../../motion/Stage'
 import { GithubIcon, LinkedinIcon } from '../ui/icons'
 
 type CopyState = 'idle' | 'copied' | 'failed'
@@ -47,18 +48,22 @@ export function Contact({ as: Heading = 'h2', title }: Props) {
         className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full"
         style={{ background: 'radial-gradient(circle, rgb(143 161 179 / 0.12), transparent 65%)' }}
       />
-      <div className="container-site section-pad relative text-center">
+      <Stage className="container-site section-pad relative text-center">
         <Heading
           id="contact-title"
           className="mx-auto max-w-[18ch] font-serif text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.04] font-normal tracking-[-0.02em] text-fg"
         >
-          {title ?? t(ui.contact.title)}
+          <Words text={title ?? t(ui.contact.title)} />
         </Heading>
-        <p className="lede mx-auto mt-6">{t(ui.contact.text)}</p>
+        <p className="lede mx-auto mt-6">
+          <Enter as="span" from="left" beat={3}>
+            {t(ui.contact.text)}
+          </Enter>
+        </p>
         {profile.availability && <p className="mt-4 text-sm font-semibold text-accent">{t(profile.availability)}</p>}
 
         {hasAny ? (
-          <div className="mt-10 flex flex-col items-center gap-6">
+          <Enter from="bottom" beat={5} className="mt-10 !flex flex-col items-center gap-6">
             {email && (
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a href={`mailto:${email}`} className="btn btn-primary">
@@ -100,14 +105,13 @@ export function Contact({ as: Heading = 'h2', title }: Props) {
                 <SocialLink key={o.url} href={o.url} label={o.label} />
               ))}
             </ul>
-          </div>
+          </Enter>
         ) : (
           <p className="mx-auto mt-10 max-w-md rounded-2xl border border-dashed border-accent/25 px-6 py-4 text-sm text-muted">
             {t(ui.contact.pending)}
           </p>
         )}
-
-      </div>
+      </Stage>
     </section>
   )
 }

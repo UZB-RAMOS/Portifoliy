@@ -91,7 +91,128 @@
   }
 }
 
+/* ---------------------------------------------------------------
+   Harakat: har narsa o'zi turadigan joyga eng yaqin tomondan keladi.
+   Vaqt va masofa faqat shu yerda sozlanadi; navbatni src/motion/conductor.ts beradi.
+   --------------------------------------------------------------- */
+:root {
+  --beat-time: 70ms; /* bitta zarb: hamma kechikishlar shunga karrali */
+  --enter-time: 950ms;
+  --enter-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer components {
+  .enter {
+    --far: min(34vw, 15rem);
+    display: block;
+    opacity: 0;
+    transform: translate3d(calc(var(--x, 0) * var(--far)), calc(var(--y, 0) * var(--far) * 0.5), 0);
+    transition-property: transform, opacity;
+    transition-duration: var(--enter-time), calc(var(--enter-time) * 0.6);
+    transition-timing-function: var(--enter-ease), ease-out;
+    transition-delay: calc((var(--order, 0) + var(--beat, 0)) * var(--beat-time));
+  }
+  .enter-far {
+    --enter-time: 1250ms;
+    --far: min(100vw, 54rem);
+  }
+  .enter-word {
+    display: inline-block;
+    max-width: 100%;
+  }
+  [data-in] .enter {
+    opacity: 1;
+    transform: none;
+  }
+  [data-in='now'] .enter {
+    transition: none;
+  }
+  [data-from='left'] {
+    --x: -1;
+    --y: 0;
+  }
+  [data-from='right'] {
+    --x: 1;
+    --y: 0;
+  }
+  [data-from='top'] {
+    --x: 0;
+    --y: -1;
+  }
+  [data-from='bottom'] {
+    --x: 0;
+    --y: 1;
+  }
+
+  /* Kartalar: chap ustun chapdan, o'ng ustun o'ngdan, o'rtadagisi pastdan. Telefonda — navbat bilan chap va o'ng */
+  .enter-cols > :nth-child(odd) {
+    --x: -1;
+  }
+  .enter-cols > :nth-child(even) {
+    --x: 1;
+  }
+  @media (min-width: 64rem) {
+    .enter-cols > :nth-child(3n + 1) {
+      --x: -1;
+      --y: 0;
+    }
+    .enter-cols > :nth-child(3n + 2) {
+      --x: 0;
+      --y: 1;
+    }
+    .enter-cols > :nth-child(3n) {
+      --x: 1;
+      --y: 0;
+    }
+  }
+
+  /* Aylantirganda bosh sahifa kelgan tomoniga qaytadi: ism chapga, portret o'ngga */
+  .drift-left {
+    transform: translate3d(calc(var(--p, 0) * -6vw), 0, 0);
+  }
+  .drift-right {
+    transform: translate3d(calc(var(--p, 0) * 8vw), 0, 0);
+  }
+
+  .bands,
+  .clip-x {
+    overflow-x: clip;
+  }
+  .band {
+    width: max-content;
+    white-space: nowrap;
+  }
+  .band .mark {
+    width: 0.26em;
+    height: 0.26em;
+  }
+  .band-right {
+    transform: translate3d(calc(-38% + var(--p, 0.5) * 30%), 0, 0);
+  }
+  .band-left {
+    transform: translate3d(calc(-8% - var(--p, 0.5) * 30%), 0, 0);
+  }
+  @supports not (overflow: clip) {
+    .bands,
+    .clip-x {
+      overflow-x: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  @media print {
+    .enter {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .container-site {
     width: 100%;
     max-width: 80rem;

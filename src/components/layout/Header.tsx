@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profile } from '../../content/profile'
 import { ui } from '../../content/ui'
 import { useLang } from '../../i18n/useLang'
+import { Enter, Stage } from '../../motion/Stage'
 import { Link } from '../../router/Link'
 import { useLocation } from '../../router/router'
 import { Monogram } from '../ui/Monogram'
@@ -59,19 +60,22 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={`safe-x fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      <Stage
+        as="header"
+        className={`clip-x safe-x fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
           scrolled || open ? 'border-b border-accent/10 bg-ink/85 backdrop-blur-md' : 'border-b border-transparent'
         }`}
       >
         <div className="container-site flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
-          <Link to="/" className="group flex min-h-11 items-center gap-3" aria-label={t(ui.nav.homeLink)}>
-            <Monogram size={34} className="transition-transform duration-500 group-hover:rotate-[-18deg]" />
-            <span className="font-serif text-[1.05rem] tracking-tight text-fg">{profile.shortName}</span>
-          </Link>
+          <Enter from="left">
+            <Link to="/" className="group flex min-h-11 items-center gap-3" aria-label={t(ui.nav.homeLink)}>
+              <Monogram size={34} className="transition-transform duration-500 group-hover:rotate-[-18deg]" />
+              <span className="font-serif text-[1.05rem] tracking-tight text-fg">{profile.shortName}</span>
+            </Link>
+          </Enter>
 
           <nav aria-label={t(ui.nav.primary)} className="hidden min-[920px]:block">
-            <ul className="flex items-center gap-1">
+            <Enter as="ul" from="top" beat={1} className="!flex items-center gap-1">
               {NAV.map((item) => {
                 const active = isActive(pathname, item.to)
                 return (
@@ -94,10 +98,10 @@ export function Header() {
                   </li>
                 )
               })}
-            </ul>
+            </Enter>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <Enter from="right" className="!flex items-center gap-3">
             <LanguageSwitch />
             <Link to="/contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
               {t(ui.nav.cta)}
@@ -113,9 +117,9 @@ export function Header() {
             >
               {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </button>
-          </div>
+          </Enter>
         </div>
-      </header>
+      </Stage>
 
       {/* Menyu header'dan tashqarida: header'dagi backdrop-filter fixed elementni o'z ichiga qamab qo'yadi */}
       <AnimatePresence>
@@ -123,7 +127,7 @@ export function Header() {
           <motion.nav
             id="mobile-menu"
             aria-label={t(ui.nav.primary)}
-            className="safe-x fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-accent/10 bg-ink md:top-[4.5rem] min-[920px]:hidden"
+            className="safe-x fixed inset-x-0 top-16 bottom-0 z-40 overflow-x-hidden overflow-y-auto border-t border-accent/10 bg-ink md:top-[4.5rem] min-[920px]:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -133,7 +137,13 @@ export function Header() {
               {NAV.map((item, i) => {
                 const active = isActive(pathname, item.to)
                 return (
-                  <li key={item.to} className="border-b border-accent/10">
+                  <motion.li
+                    key={item.to}
+                    className="border-b border-accent/10"
+                    initial={{ opacity: 0, x: i % 2 ? 72 : -72 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: i * 0.035, ease: [0.16, 1, 0.3, 1] }}
+                  >
                     <Link
                       ref={i === 0 ? firstLink : undefined}
                       to={item.to}
@@ -146,7 +156,7 @@ export function Header() {
                       {t(ui.nav[item.label])}
                       {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />}
                     </Link>
-                  </li>
+                  </motion.li>
                 )
               })}
             </ul>

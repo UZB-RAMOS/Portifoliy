@@ -2,7 +2,7 @@
 
 ### 👉 [Saytni ochish: uzb-ramos.github.io/Portifoliy](https://uzb-ramos.github.io/Portifoliy/)
 
-[![Portfolio sayti: kompyuter va telefondagi ko‘rinishi](docs/sayt-korinishi.webp)](https://uzb-ramos.github.io/Portifoliy/)
+[![Portfolio sayti: ism chapdan, portret o‘ngdan kirib keladi](docs/sayt-kirishi.webp)](https://uzb-ramos.github.io/Portifoliy/)
 
 Frontend dasturchi va AI muhandisligini o‘rganuvchining ikki tilli (o‘zbek / ingliz) portfolio sayti.
 Sayt bir necha sahifadan iborat. “Loyihalar” sahifasida 6 ta jonli demo bor: ular shu saytning o‘zida ochiladi,
@@ -185,6 +185,22 @@ so‘rovi bilan olib tashlangan; rasm manba sifatida saqlab qo‘yilgan).
   yotiq iPhone’dagi “chelak” uchun `safe-area` chekinishlari bor.
 - Yangi grid yozsangiz, mobil uchun `grid-cols-1`, keng ustun uchun `minmax(0,1fr)` qo‘ying — aks holda
   ichidagi keng element (masalan, SVG) ustunni ekrandan kengaytirib yuboradi.
+
+## Harakat
+
+Har narsa o‘zi turadigan joyga eng yaqin tomondan keladi: ism chapdan, portret o‘ngdan, sarlavha so‘zlari chapdan,
+tepadan, pastdan va o‘ngdan, kartalar o‘z ustuni tomonidan. Hammasi bitta ritmga bo‘ysunadi.
+
+| Nimani o‘zgartirish | Qayerda |
+| --- | --- |
+| Tezlik, zarb (70 ms) va masofa | `src/index.css`, “Harakat” bo‘limi: `--enter-time`, `--beat-time`, `--far` |
+| Qaysi so‘z qaysi tomondan | `src/motion/Stage.tsx`, `sideOf()` |
+| Yangi narsani harakatga qo‘shish | `<Slide from="left">…</Slide>`; sarlavha uchun `<Stage><Words text="…" /></Stage>` |
+| Navbat va ekranga kirishni kuzatish | `src/motion/conductor.ts` |
+
+- Faqat `transform` va `opacity` ishlatiladi, animatsiya kutubxonasi kerak emas.
+- “Orqaga” bosilganda sahifa harakatsiz, avvalgi joyida ochiladi.
+- Qurilmada “harakatni kamaytirish” yoqilgan bo‘lsa, hammasi darhol joyida turadi.
 
 ## Texnologiyalar
 

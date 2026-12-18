@@ -55,7 +55,8 @@ export default function App() {
       ) : (
         <>
           <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
+          {/* clip-x: ekran chetidan kelayotgan narsalar telefonda sahifani kengaytirib yubormasin */}
+          <main id="main" tabIndex={-1} className="clip-x outline-none">
             <Page route={route} />
           </main>
           <Footer />

@@ -7,6 +7,7 @@ import type { ProjectCategory } from '../content/types'
 import { ui } from '../content/ui'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useLang } from '../i18n/useLang'
+import { Slide } from '../motion/Stage'
 
 type Filter = 'all' | ProjectCategory
 const FILTERS: Filter[] = ['all', 'web', 'ai', 'creative']
@@ -24,11 +25,11 @@ export function ProjectsPage() {
       <section aria-labelledby="demos-title" className="pb-20 md:pb-28">
         <div className="container-site">
           <SectionHeader id="demos" title={t(ui.projects.demosTitle)} lede={t(ui.projects.demosLede)} />
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="enter-cols grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {demoProjects.map((p) => (
-              <li key={p.id}>
+              <Slide as="li" key={p.id} innerClassName="h-full">
                 <ProjectCard project={p} />
-              </li>
+              </Slide>
             ))}
           </ul>
         </div>
@@ -38,7 +39,7 @@ export function ProjectsPage() {
         <div className="container-site">
           <SectionHeader id="others" title={t(ui.projects.otherTitle)} lede={t(ui.projects.otherLede)} />
 
-          <div role="group" aria-label={t(ui.projects.filterLabel)} className="mb-10 flex flex-wrap gap-2">
+          <Slide from="left" role="group" aria-label={t(ui.projects.filterLabel)} className="mb-10" innerClassName="!flex flex-wrap gap-2">
             {FILTERS.map((f) => {
               const count = f === 'all' ? otherProjects.length : otherProjects.filter((p) => p.category === f).length
               const active = filter === f
@@ -57,13 +58,13 @@ export function ProjectsPage() {
                 </button>
               )
             })}
-          </div>
+          </Slide>
 
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="enter-cols grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
-              <li key={p.id}>
+              <Slide as="li" key={p.id} innerClassName="h-full">
                 <ProjectCard project={p} />
-              </li>
+              </Slide>
             ))}
           </ul>
         </div>

@@ -5,6 +5,7 @@ import { projects } from '../../content/projects'
 import type { LabEntry } from '../../content/types'
 import { ui } from '../../content/ui'
 import { useLang } from '../../i18n/useLang'
+import { Slide } from '../../motion/Stage'
 import { Link } from '../../router/Link'
 import { Icon } from '../ui/icons'
 import { markFor } from '../ui/marks'
@@ -49,7 +50,7 @@ export function AiLab({ withHeader = true }: { withHeader?: boolean }) {
             {labEntries.map((e) => {
               const active = e.id === entry.id
               return (
-                <li key={e.id}>
+                <Slide as="li" key={e.id} from="left">
                   <button
                     type="button"
                     aria-expanded={active}
@@ -90,13 +91,13 @@ export function AiLab({ withHeader = true }: { withHeader?: boolean }) {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </li>
+                </Slide>
               )
             })}
           </ul>
 
           <div className="hidden lg:col-span-7 lg:block">
-            <div className="sticky top-28">
+            <Slide from="right" beat={1} className="sticky top-28">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={entry.id}
@@ -108,7 +109,7 @@ export function AiLab({ withHeader = true }: { withHeader?: boolean }) {
                   <LabDetail entry={entry} idPrefix="d" />
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </Slide>
           </div>
         </div>
       </div>

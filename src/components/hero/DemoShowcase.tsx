@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { demoProjects } from '../../content/projectGroups'
 import { ui } from '../../content/ui'
 import { useLang } from '../../i18n/useLang'
+import { Slide } from '../../motion/Stage'
 import { Link } from '../../router/Link'
 import { withBase } from '../../router/router'
 
@@ -21,7 +22,7 @@ export function DemoShowcase() {
 
   return (
     <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-5">
-      <div className="overflow-hidden rounded-[1.4rem] border border-accent/20 bg-ink-2 shadow-[0_40px_120px_-40px_rgb(0_0_0/0.8)]">
+      <Slide from="left" innerClassName="overflow-hidden rounded-[1.4rem] border border-accent/20 bg-ink-2 shadow-[0_40px_120px_-40px_rgb(0_0_0/0.8)]">
         <div className="flex h-11 items-center gap-3 border-b border-accent/10 px-4" aria-hidden="true">
           <span className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-fg/15" />
@@ -63,41 +64,47 @@ export function DemoShowcase() {
             </Link>
           </div>
         </div>
-      </div>
+      </Slide>
 
-      <ul aria-label={t(ui.hero.showcaseList)} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1 lg:content-start">
-        {demoProjects.map((p) => {
-          const active = p.id === selected.id
-          return (
-            <li key={p.id}>
-              <button
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedId(p.id)}
-                onMouseEnter={() => setSelectedId(p.id)}
-                onFocus={() => setSelectedId(p.id)}
-                className={`group flex h-full min-h-11 w-full items-center gap-2.5 rounded-xl border p-2 text-left transition-colors lg:gap-3 ${
-                  active ? 'border-accent/70 bg-accent/[0.08]' : 'border-accent/10 hover:border-accent/35'
-                }`}
-              >
-                <img
-                  src={coverSrc(p)}
-                  alt=""
-                  width={240}
-                  height={150}
-                  loading="lazy"
-                  decoding="async"
-                  className={`aspect-[16/10] w-14 flex-none rounded-md object-cover object-top transition-opacity max-[359px]:hidden lg:w-24 lg:rounded-lg ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'}`}
-                />
-                <span className="block min-w-0 flex-1">
-                  <span className={`block text-[0.8rem] leading-tight font-semibold lg:truncate lg:text-[0.92rem] lg:leading-normal ${active ? 'text-fg' : 'text-muted'}`}>{p.title}</span>
-                  <span className="hidden truncate text-[0.8rem] text-muted lg:block">{t(p.tagline)}</span>
-                </span>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+      <Slide from="right">
+        <ul aria-label={t(ui.hero.showcaseList)} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1 lg:content-start">
+          {demoProjects.map((p) => {
+            const active = p.id === selected.id
+            return (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedId(p.id)}
+                  onMouseEnter={() => setSelectedId(p.id)}
+                  onFocus={() => setSelectedId(p.id)}
+                  className={`group flex h-full min-h-11 w-full items-center gap-2.5 rounded-xl border p-2 text-left transition-colors lg:gap-3 ${
+                    active ? 'border-accent/70 bg-accent/[0.08]' : 'border-accent/10 hover:border-accent/35'
+                  }`}
+                >
+                  <img
+                    src={coverSrc(p)}
+                    alt=""
+                    width={240}
+                    height={150}
+                    loading="lazy"
+                    decoding="async"
+                    className={`aspect-[16/10] w-14 flex-none rounded-md object-cover object-top transition-opacity max-[359px]:hidden lg:w-24 lg:rounded-lg ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'}`}
+                  />
+                  <span className="block min-w-0 flex-1">
+                    <span
+                      className={`block text-[0.8rem] leading-tight font-semibold lg:truncate lg:text-[0.92rem] lg:leading-normal ${active ? 'text-fg' : 'text-muted'}`}
+                    >
+                      {p.title}
+                    </span>
+                    <span className="hidden truncate text-[0.8rem] text-muted lg:block">{t(p.tagline)}</span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </Slide>
     </div>
   )
 }
