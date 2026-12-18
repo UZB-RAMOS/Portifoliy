@@ -30,6 +30,8 @@ function siteUrlMeta(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   base,
+  // Eskiroq telefonlar ham ochsin: media so'rovlar `(width >= 40rem)` emas, `(min-width: 40rem)` bo'lib chiqadi
+  build: { target: ['chrome100', 'edge100', 'firefox100', 'safari15.4', 'ios15.4'] },
   plugins: [react(), tailwindcss(), siteUrlMeta()],
   server: {
     port: 5180,

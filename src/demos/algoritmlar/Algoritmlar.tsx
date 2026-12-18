@@ -308,7 +308,7 @@ export default function Algoritmlar() {
       <div className="flex min-w-0 flex-col gap-3">
         {/* Sozlamalar */}
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/10 bg-ink-2 p-2.5">
-          <div role="group" aria-label={t(S.algorithm)} className="flex flex-wrap rounded-xl bg-ink p-1">
+          <div role="group" aria-label={t(S.algorithm)} className="flex flex-wrap rounded-xl bg-ink p-1 max-sm:w-full">
             {ALGO_IDS.map((id) => (
               <button
                 key={id}
@@ -318,7 +318,7 @@ export default function Algoritmlar() {
                   setAlgo(id)
                   setPlaying(false)
                 }}
-                className={`min-h-9 rounded-lg px-3 text-[0.84rem] pointer-coarse:min-h-10 font-semibold ${algo === id ? 'bg-accent text-ink' : 'text-muted hover:text-fg'}`}
+                className={`min-h-9 rounded-lg px-3 text-[0.84rem] font-semibold max-sm:flex-auto max-sm:px-1 max-sm:text-[0.78rem] pointer-coarse:min-h-10 ${algo === id ? 'bg-accent text-ink' : 'text-muted hover:text-fg'}`}
               >
                 {ALGO[id].name.replace(' sort', '')}
               </button>
@@ -437,7 +437,7 @@ export default function Algoritmlar() {
             <IconBtn label={t(S.stepBack)} onClick={() => stepTo(view.k - 1)} disabled={view.k === 0}>
               <ChevronLeft size={19} />
             </IconBtn>
-            <button type="button" onClick={togglePlay} className="btn btn-primary mx-1 min-w-[8.5rem]">
+            <button type="button" onClick={togglePlay} className="btn btn-primary mx-1 min-w-[8.5rem] max-sm:order-first max-sm:mx-0 max-sm:w-full">
               {isPlaying ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
               {isPlaying ? t(S.pause) : finished ? t(S.finished) + ' ↺' : t(S.play)}
             </button>

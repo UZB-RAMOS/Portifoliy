@@ -69,12 +69,14 @@ export function HomePage() {
             </Link>
           </div>
           {/* Bu haqiqatan ketma-ketlik — shuning uchun raqamlangan */}
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-[1.25rem] border border-accent/15 bg-accent/15 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-px sm:mt-12 overflow-hidden rounded-[1.25rem] border border-accent/15 bg-accent/15 sm:grid-cols-2 lg:grid-cols-4">
             {profile.about.process.map((step, i) => (
-              <li key={step.title.en} className="bg-ink-2 p-7">
-                <span className="font-serif text-[2.2rem] leading-none text-accent/70">{i + 1}</span>
-                <p className="mt-6 text-[1.1rem] font-semibold text-fg">{t(step.title)}</p>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{t(step.text)}</p>
+              <li key={step.title.en} className="flex gap-5 bg-ink-2 p-5 sm:block sm:p-7">
+                <span className="w-5 flex-none font-serif text-[1.7rem] leading-none text-accent/70 sm:text-[2.2rem]">{i + 1}</span>
+                <div className="sm:mt-6">
+                  <p className="text-[1.05rem] font-semibold text-fg sm:text-[1.1rem]">{t(step.title)}</p>
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted sm:mt-2">{t(step.text)}</p>
+                </div>
               </li>
             ))}
           </ol>

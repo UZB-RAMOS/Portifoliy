@@ -262,7 +262,7 @@ export default function TokenLab() {
             >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
-            <label className="flex min-w-[14rem] flex-1 items-center gap-3 text-[0.82rem] text-muted">
+            <label className="flex min-w-[min(14rem,100%)] flex-1 items-center gap-3 text-[0.82rem] text-muted">
               <span className="whitespace-nowrap">{t(S.mergeSlider)}</span>
               <input
                 type="range"
@@ -273,9 +273,9 @@ export default function TokenLab() {
                   setPlaying(false)
                   setKValue(Number(e.target.value))
                 }}
-                className="flex-1 accent-[#8fa1b3]"
+                className="min-w-0 flex-1 accent-[#8fa1b3]"
               />
-              <span className="w-16 text-right text-fg-2 tabular-nums">
+              <span className="min-w-[3.4rem] text-right whitespace-nowrap text-fg-2 tabular-nums">
                 {k} / {total}
               </span>
             </label>

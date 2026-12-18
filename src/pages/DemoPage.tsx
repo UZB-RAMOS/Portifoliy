@@ -30,22 +30,22 @@ export function DemoPage({ id }: { id: string }) {
   return (
     <div className="flex min-h-svh flex-col">
       <header className="sticky top-0 z-40 border-b border-accent/10 bg-ink/90 backdrop-blur-md">
-        <div className="flex h-14 items-center gap-3 px-3 sm:px-5">
+        <div className="safe-x flex h-14 items-center gap-2 sm:gap-3">
           <Link
             to={`/projects/${id}`}
-            className="inline-flex min-h-10 min-w-10 flex-none items-center justify-center gap-2 rounded-full px-2.5 text-sm font-semibold text-muted hover:bg-ink-3 hover:text-fg"
+            className="ml-2 inline-flex min-h-10 min-w-10 flex-none items-center justify-center gap-2 rounded-full px-2.5 text-sm font-semibold text-muted hover:bg-ink-3 hover:text-fg"
           >
             <ArrowLeft size={17} aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">{t(ui.demo.back)}</span>
           </Link>
-          <span aria-hidden="true" className="h-5 w-px flex-none bg-accent/20" />
-          <p className="min-w-0 truncate font-serif text-[1.1rem] text-fg">
+          <span aria-hidden="true" className="h-5 w-px flex-none bg-accent/20 max-sm:hidden" />
+          <p className="min-w-0 truncate font-serif text-[1rem] text-fg sm:text-[1.1rem]">
             {project.title}
             <span className="ml-3 hidden font-sans text-[0.85rem] text-muted md:inline">{t(project.tagline)}</span>
           </p>
-          <div className="ml-auto flex flex-none items-center gap-2">
+          <div className="mr-3 ml-auto flex flex-none items-center gap-2 sm:mr-5">
             <LanguageSwitch />
-            <Link to="/" aria-label={t(ui.demo.home)} className="grid h-10 w-10 place-items-center rounded-full hover:bg-ink-3">
+            <Link to="/" aria-label={t(ui.demo.home)} className="grid h-10 w-10 place-items-center rounded-full hover:bg-ink-3 max-[420px]:hidden">
               <Monogram size={26} />
             </Link>
           </div>

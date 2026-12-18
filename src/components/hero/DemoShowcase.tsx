@@ -48,7 +48,7 @@ export function DemoShowcase() {
           ))}
         </Link>
 
-        <div className="flex flex-col gap-4 border-t border-accent/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-accent/10 p-4 sm:flex-row sm:p-5 sm:items-center sm:justify-between">
           <div className="min-w-0" aria-live="polite">
             <p className="text-[0.8rem] font-semibold text-accent">{t(selected.tagline)}</p>
             <p className="mt-0.5 font-serif text-[1.45rem] leading-tight text-fg">{selected.title}</p>
@@ -65,7 +65,7 @@ export function DemoShowcase() {
         </div>
       </div>
 
-      <ul aria-label={t(ui.hero.showcaseList)} className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-1 lg:content-start">
+      <ul aria-label={t(ui.hero.showcaseList)} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1 lg:content-start">
         {demoProjects.map((p) => {
           const active = p.id === selected.id
           return (
@@ -76,7 +76,7 @@ export function DemoShowcase() {
                 onClick={() => setSelectedId(p.id)}
                 onMouseEnter={() => setSelectedId(p.id)}
                 onFocus={() => setSelectedId(p.id)}
-                className={`group block w-full rounded-xl border p-1.5 text-left transition-colors lg:flex lg:items-center lg:gap-3 lg:p-2 ${
+                className={`group flex h-full min-h-11 w-full items-center gap-2.5 rounded-xl border p-2 text-left transition-colors lg:gap-3 ${
                   active ? 'border-accent/70 bg-accent/[0.08]' : 'border-accent/10 hover:border-accent/35'
                 }`}
               >
@@ -87,10 +87,10 @@ export function DemoShowcase() {
                   height={150}
                   loading="lazy"
                   decoding="async"
-                  className={`aspect-[16/10] w-full rounded-lg object-cover object-top transition-opacity lg:w-24 lg:flex-none ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'}`}
+                  className={`aspect-[16/10] w-14 flex-none rounded-md object-cover object-top transition-opacity max-[359px]:hidden lg:w-24 lg:rounded-lg ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'}`}
                 />
-                <span className="mt-1.5 block min-w-0 px-0.5 lg:mt-0">
-                  <span className={`block truncate text-[0.74rem] font-semibold lg:text-[0.92rem] ${active ? 'text-fg' : 'text-muted'}`}>{p.title}</span>
+                <span className="block min-w-0 flex-1">
+                  <span className={`block text-[0.8rem] leading-tight font-semibold lg:truncate lg:text-[0.92rem] lg:leading-normal ${active ? 'text-fg' : 'text-muted'}`}>{p.title}</span>
                   <span className="hidden truncate text-[0.8rem] text-muted lg:block">{t(p.tagline)}</span>
                 </span>
               </button>

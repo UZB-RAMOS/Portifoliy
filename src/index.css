@@ -100,7 +100,49 @@
   }
 
   .section-pad {
-    padding-block: clamp(5rem, 11vw, 9rem);
+    padding-block: clamp(3.75rem, 11vw, 9rem);
+  }
+
+  /*
+   * Bosh sahifa portreti. Eski telefon brauzerlari svh ni bilmaydi — ular uchun pastda vh li zaxira bor
+   * (aks holda rasm o'zining to'liq 1111px balandligida chiqib ketardi).
+   */
+  .hero-portrait {
+    height: min(44svh, 24rem);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  }
+  @media (min-width: 40rem) {
+    .hero-grid {
+      min-height: min(100svh, 75vw);
+    }
+    .hero-portrait {
+      height: min(max(90svh, 26rem), 62vw, 58rem);
+      overflow: visible;
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+      mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+    }
+  }
+  /* Yotiq telefon: yuz birinchi ekranda ko'rinsin — portret pastga emas, header ostiga tayanadi */
+  @media (min-width: 40rem) and (max-height: 30rem) {
+    .hero-figure {
+      align-self: start;
+      margin-top: 4.5rem;
+    }
+  }
+  @supports not (height: 1svh) {
+    .hero-portrait {
+      height: min(44vh, 24rem);
+    }
+    @media (min-width: 40rem) {
+      .hero-grid {
+        min-height: min(100vh, 75vw);
+      }
+      .hero-portrait {
+        height: min(max(90vh, 26rem), 62vw, 58rem);
+      }
+    }
   }
 
   .h-section {

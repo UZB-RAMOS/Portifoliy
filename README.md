@@ -175,8 +175,11 @@ so‘rovi bilan olib tashlangan; rasm manba sifatida saqlab qo‘yilgan).
 - Tizimda “harakatni kamaytirish” (Reduce motion) yoqilgan bo‘lsa, kirish animatsiyalari o‘chadi.
 - Klaviatura: har sahifada “Asosiy kontentga o‘tish” havolasi bor; Tarkib demosida o‘yinchini strelkalar bilan surish mumkin.
 - JOVO Lite’ni sinash uchun demoni ikki varaqda oching (“Yangi varaqda ochish” tugmasi).
-- Moslashuvchanlik (2026-12-18): 14 sahifa 16 o‘lchamda tekshirilgan — 320 px telefondan 2560 px ekrangacha,
-  yotiq telefon va planshet ham. Hech narsa ekrandan chiqib ketmaydi, matn kesilmaydi.
+- Moslashuvchanlik (2026-12-18): 14 sahifa 19 o‘lchamda tekshirilgan — 320 px telefondan 2560 px ekrangacha,
+  yotiq telefon, planshet va telefondagi “Kompyuter versiyasi” rejimi (920–1023 px) ham.
+- Bosh sahifa boshi 640 px dan ikki ustunli (yozuv chapda, portret o‘ngda). Portret o‘lchami `src/index.css`
+  dagi `.hero-portrait` da; `svh` ni bilmaydigan eski brauzerlar uchun `@supports` ichida `vh` li zaxirasi bor.
+- Hech narsa ekrandan chiqib ketmaydi, matn kesilmaydi.
 - Sensorli ekranlar: tugmalar barmoq uchun kattalashadi (`pointer-coarse:` — kompyuterdagi ko‘rinish o‘zgarmaydi),
   iPhone’da maydon bosilganda sahifa kattalashib ketmaydi (16 px qoidasi `src/index.css` oxirida),
   yotiq iPhone’dagi “chelak” uchun `safe-area` chekinishlari bor.

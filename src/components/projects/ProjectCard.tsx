@@ -18,20 +18,25 @@ export function ProjectCard({ project, large = false, headingLevel: H = 'h3' }: 
   const { t } = useLang()
   const shownStack = project.stack.slice(0, large ? 5 : 4)
   const hiddenCount = project.stack.length - shownStack.length
+  // Telefonda 3 ta texnologiya, "+N" siz — u yolg'iz o'zi keyingi qatorga tushib qolardi
+  const phoneStack = 3
   const demo = project.links.demo?.startsWith('/demo/') ? project.links.demo : undefined
 
   return (
     <article className="group card-surface relative flex h-full flex-col overflow-hidden rounded-[1.25rem] transition-colors duration-300 hover:border-accent/40">
       <div className="relative border-b border-accent/10">
-        <ProjectCover project={project} className={large ? 'aspect-[16/9]' : 'aspect-[16/10]'} />
-        <div className="absolute top-4 left-4">
+        <ProjectCover
+          project={project}
+          className={`${project.cover.kind === 'image' ? 'aspect-[16/10]' : 'aspect-[16/6]'} ${large ? 'sm:aspect-[16/9]' : 'sm:aspect-[16/10]'}`}
+        />
+        <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
           <StatusBadge kind={markFor.project(project.status)} label={t(ui.status.project[project.status])} />
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="text-[0.82rem] font-semibold text-accent">{t(project.tagline)}</p>
-        <H className={`mt-2 font-serif text-fg ${large ? 'text-[1.9rem]' : 'text-[1.5rem]'} leading-tight`}>
+        <H className={`mt-1.5 font-serif text-fg sm:mt-2 ${large ? 'text-[1.9rem]' : 'text-[1.5rem]'} leading-tight`}>
           {/* Butun karta bosiladigan bo'lishi uchun havola ::after bilan cho'zilgan */}
           <Link
             to={`/projects/${project.id}`}
@@ -40,18 +45,18 @@ export function ProjectCard({ project, large = false, headingLevel: H = 'h3' }: 
             {project.title}
           </Link>
         </H>
-        <p className="mt-3 text-[0.96rem] leading-relaxed text-muted">{t(project.summary)}</p>
+        <p className="mt-2.5 line-clamp-3 text-[0.96rem] leading-relaxed text-muted sm:mt-3 sm:line-clamp-none">{t(project.summary)}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t(ui.caseStudy.stack)}>
-          {shownStack.map((s) => (
-            <li key={s} className="rounded-md bg-ink-3 px-2 py-1 text-[0.78rem] text-fg-2">
+        <ul className="mt-4 flex flex-wrap gap-1.5 sm:mt-5" aria-label={t(ui.caseStudy.stack)}>
+          {shownStack.map((s, i) => (
+            <li key={s} className={`rounded-md bg-ink-3 px-2 py-1 text-[0.78rem] text-fg-2 ${i >= phoneStack ? 'max-sm:hidden' : ''}`}>
               {s}
             </li>
           ))}
-          {hiddenCount > 0 && <li className="rounded-md px-2 py-1 text-[0.78rem] text-faint">+{hiddenCount}</li>}
+          {hiddenCount > 0 && <li className="rounded-md px-2 py-1 text-[0.78rem] text-faint max-sm:hidden">+{hiddenCount}</li>}
         </ul>
 
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-5 sm:pt-6">
           {demo ? (
             <Link to={demo} className="btn btn-primary btn-sm relative z-10">
               <Play size={15} aria-hidden="true" />

@@ -68,7 +68,7 @@ export const ContourCover = memo(function ContourCover({ seed, icon }: { seed: n
         ))}
         <circle cx={cx} cy={cy} r="4" fill="#b7c4d1" />
       </svg>
-      <div className="absolute bottom-5 left-5 grid h-12 w-12 place-items-center rounded-full border border-accent/30 bg-ink/70 text-accent backdrop-blur-sm">
+      <div className="absolute right-4 bottom-4 grid h-11 w-11 sm:right-auto sm:bottom-5 sm:left-5 sm:h-12 sm:w-12 place-items-center rounded-full border border-accent/30 bg-ink/70 text-accent backdrop-blur-sm">
         <Icon name={icon} size={22} />
       </div>
     </div>
