@@ -240,6 +240,11 @@
     }
   }
 
+  /* Chizma muqovalar foni */
+  .sketch {
+    background: linear-gradient(155deg, #262e38, #181d24 70%);
+  }
+
   .container-site {
     width: 100%;
     max-width: 80rem;

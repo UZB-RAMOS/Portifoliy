@@ -6,6 +6,7 @@ import { useLang } from '../../i18n/useLang'
 import { Slide } from '../../motion/Stage'
 import { Link } from '../../router/Link'
 import { withBase } from '../../router/router'
+import { Img } from '../ui/Img'
 
 const coverSrc = (p: (typeof demoProjects)[number]) => (p.cover.kind === 'image' ? withBase(p.cover.image.src) : '')
 
@@ -34,7 +35,7 @@ export function DemoShowcase() {
 
         <Link to={demo} className="group relative block aspect-[16/10] overflow-hidden bg-ink" aria-label={`${t(ui.hero.showcaseOpen)}: ${selected.title}`}>
           {demoProjects.map((p) => (
-            <img
+            <Img
               key={p.id}
               src={coverSrc(p)}
               alt=""
@@ -82,14 +83,14 @@ export function DemoShowcase() {
                     active ? 'border-accent/70 bg-accent/[0.08]' : 'border-accent/10 hover:border-accent/35'
                   }`}
                 >
-                  <img
+                  <Img
                     src={coverSrc(p)}
                     alt=""
                     width={240}
                     height={150}
                     loading="lazy"
                     decoding="async"
-                    className={`aspect-[16/10] w-14 flex-none rounded-md object-cover object-top transition-opacity max-[359px]:hidden lg:w-24 lg:rounded-lg ${active ? 'opacity-100' : 'opacity-60 group-hover:opacity-90'}`}
+                    className={`aspect-[16/10] w-14 flex-none rounded-md object-cover object-top transition-opacity max-[359px]:hidden lg:w-24 lg:rounded-lg ${active ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
                   />
                   <span className="block min-w-0 flex-1">
                     <span

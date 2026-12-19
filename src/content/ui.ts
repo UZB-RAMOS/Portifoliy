@@ -98,6 +98,7 @@ export const ui = {
     open: { uz: 'Batafsil', en: 'Details' },
     github: { uz: 'GitHub', en: 'GitHub' },
     demo: { uz: 'Demoni ochish', en: 'Open demo' },
+    sketchNote: { uz: 'Chizma, skrinshot emas', en: 'A drawing, not a screenshot' },
     count: { uz: 'ta loyiha', en: 'projects' },
     pageTitle: { uz: 'Loyihalar', en: 'Projects' },
     demosTitle: { uz: 'Brauzerda hoziroq sinab ko‘ring', en: 'Try them in your browser right now' },

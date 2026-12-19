@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Bot, Play } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ProjectCover } from '../components/projects/ProjectCover'
 import { GithubIcon } from '../components/ui/icons'
+import { Img } from '../components/ui/Img'
 import { markFor } from '../components/ui/marks'
 import { StatusBadge, StatusMark } from '../components/ui/StatusMark'
 import { projectById, projectSequence } from '../content/projectGroups'
@@ -88,12 +89,13 @@ function ProjectView({ id }: { id: string }) {
         <Slide from="bottom" beat={3} className="mt-10" innerClassName="overflow-hidden rounded-[1.25rem] border border-accent/15">
           {demo ? (
             <Link to={demo} className="group block" aria-label={`${t(ui.projects.demo)}: ${project.title}`}>
-              <ProjectCover project={project} className="aspect-[16/10] w-full md:aspect-[16/8]" />
+              <ProjectCover project={project} className="aspect-video w-full" />
             </Link>
           ) : (
-            <ProjectCover project={project} className="aspect-[16/9] w-full md:aspect-[16/7]" />
+            <ProjectCover project={project} className={`aspect-video w-full ${project.cover.kind === 'sketch' ? 'md:aspect-[16/7]' : ''}`} />
           )}
         </Slide>
+        {project.cover.kind === 'sketch' && <p className="mt-3 text-[0.82rem] text-muted">{t(ui.projects.sketchNote)}</p>}
       </header>
 
       <div className="container-site grid gap-12 py-14 md:py-20 lg:grid-cols-12">
@@ -137,14 +139,14 @@ function ProjectView({ id }: { id: string }) {
               <h2 className="font-serif text-[1.45rem] text-fg">{t(ui.caseStudy.gallery)}</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {project.gallery.map((img) => (
-                  <img
+                  <Img
                     key={img.src}
                     src={withBase(img.src)}
                     alt={t(img.alt)}
                     loading="lazy"
                     width={960}
                     height={540}
-                    className="aspect-video w-full rounded-xl border border-accent/10 object-cover"
+                    className="aspect-video w-full rounded-xl border border-accent/10 object-cover sm:first:col-span-2"
                   />
                 ))}
               </div>

@@ -74,10 +74,10 @@ Hammasi AI dasturlash agenti yordamida qurilgan va loyiha sahifalarida shunday d
 
 Yangi demo qo‘shish:
 1. `src/demos/<id>/Komponent.tsx` yarating (default export).
-2. `src/demos/registry.ts` ga `lazy(() => import(...))` qo‘shing.
+2. `src/demos/registry.ts` ga `lazy(() => load(import(...)))` qo‘shing.
 3. `src/content/projectGroups.ts` dagi `DEMO_ORDER` ga `id` ni yozing.
 4. `src/content/projects.ts` ga `status: 'demo'` va `links: { demo: '/demo/<id>' }` bilan loyiha qo‘shing.
-5. Muqova uchun demoning haqiqiy skrinshotini `public/covers/<id>.webp` ga qo‘ying (1280×800).
+5. Muqova uchun demoning haqiqiy skrinshotini `public/covers/<id>.webp` ga qo‘ying (1280×800). Oynani 860–1040 px kenglikda suratga oling — kartada yozuvlari o‘qiladi.
 
 ## Ma’lumotlarni o‘zgartirish
 
@@ -129,9 +129,12 @@ Muqova:
 // Haqiqiy skrinshot bo‘lsa — public/covers/ ga .webp qo‘ying
 cover: { kind: 'image', image: { src: '/covers/rasm.webp', alt: { uz: '...', en: '...' } } },
 
-// Skrinshot bo‘lmasa — bezak sifatidagi kontur rasm (seed — istalgan son)
-cover: { kind: 'contour', seed: 42, icon: 'bot' },
+// Skrinshot bo‘lmasa — loyiha nima qilishini ko‘rsatadigan chizma (src/components/ui/SketchCover.tsx):
+// 'approval' | 'lesson' | 'store' | 'travel' | 'video'
+cover: { kind: 'sketch', sketch: 'approval', alt: { uz: 'Chizma: ...', en: 'Drawing: ...' } },
 ```
+
+Saytda rasm uchun `<img>` emas, `Img` (`src/components/ui/Img.tsx`) ishlating: internet uzilib rasm yuklanmasa, u o‘zi qayta so‘raydi.
 
 Ikonalar ro‘yxati `src/content/types.ts` dagi `IconName` turida.
 
@@ -224,5 +227,5 @@ src/
   i18n/             til konteksti
   hooks/            media so‘rovlar, sahifa sarlavhasi
 scripts/portrait/   fonsiz portret va ulashish rasmi skripti
-public/covers/      loyiha muqovalari (demolarning haqiqiy skrinshotlari)
+public/covers/      loyiha muqovalari (haqiqiy skrinshotlar)
 ```

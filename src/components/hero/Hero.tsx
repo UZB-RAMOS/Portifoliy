@@ -6,6 +6,7 @@ import { Enter, Stage, Words, type Side } from '../../motion/Stage'
 import { useScrollVar } from '../../motion/useScrollVar'
 import { Link } from '../../router/Link'
 import { withBase } from '../../router/router'
+import { Img } from '../ui/Img'
 
 /**
  * Bosh sahifa boshi.
@@ -54,8 +55,9 @@ export function Hero() {
             style={{ background: 'radial-gradient(circle, rgb(143 161 179 / 0.22), rgb(143 161 179 / 0.06) 42%, transparent 66%)' }}
           />
           <Enter from="right" far className="hero-portrait !flex items-start justify-center">
-            <img
+            <Img
               ref={img}
+              plain
               src={withBase('/portrait/portrait.webp')}
               alt={t(ui.about.photoAlt)}
               width={606}

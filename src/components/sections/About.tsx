@@ -3,6 +3,7 @@ import { ui } from '../../content/ui'
 import { useLang } from '../../i18n/useLang'
 import { Enter, Slide, Stage, Words, type Side } from '../../motion/Stage'
 import { withBase } from '../../router/router'
+import { Img } from '../ui/Img'
 
 const FACT_SIDES: Side[] = ['left', 'bottom', 'right']
 
@@ -43,7 +44,8 @@ export function About() {
                 className="absolute inset-0"
                 style={{ background: 'radial-gradient(120% 80% at 50% 0%, rgb(143 161 179 / 0.22), transparent 60%)' }}
               />
-              <img
+              <Img
+                plain
                 src={withBase('/portrait/portrait.webp')}
                 alt={t(ui.about.photoAlt)}
                 width={606}

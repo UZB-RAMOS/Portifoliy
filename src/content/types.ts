@@ -88,6 +88,9 @@ export interface SkillGroup {
 export type ProjectStatus = 'demo' | 'mvp' | 'in-progress' | 'learning' | 'concept' | 'planned' | 'experiment'
 export type ProjectCategory = 'web' | 'ai' | 'creative'
 
+/** Chizma muqovalar — src/components/ui/SketchCover.tsx */
+export type SketchName = 'approval' | 'lesson' | 'store' | 'travel' | 'video'
+
 export interface ProjectImage {
   src: string
   alt: L
@@ -95,7 +98,7 @@ export interface ProjectImage {
 
 export type ProjectCover =
   | { kind: 'image'; image: ProjectImage }
-  | { kind: 'contour'; seed: number; icon: IconName }
+  | { kind: 'sketch'; sketch: SketchName; alt: L }
 
 export interface Project {
   id: string

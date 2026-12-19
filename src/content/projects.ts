@@ -299,7 +299,16 @@ export const projects: Project[] = [
       { uz: 'Sahifani yangilamasdan keladigan xabarlar, typing va o‘qildi holati', en: 'Messages without page reloads, typing and read states' },
       { uz: 'Xabarlar bazada saqlanadi va qayta yuklanadi', en: 'Messages persist in the database and reload' },
     ],
-    cover: { kind: 'contour', seed: 11, icon: 'message' },
+    cover: {
+      kind: 'image',
+      image: {
+        src: '/covers/jovo-messenger.webp',
+        alt: {
+          uz: 'JOVO Messenger: chapda suhbatlar ro‘yxati, o‘ngda ochiq suhbat (namuna akkauntlar bilan)',
+          en: 'JOVO Messenger: the chat list on the left and an open conversation on the right (demo accounts)',
+        },
+      },
+    },
     links: {},
     caseStudy: {
       idea: {
@@ -362,7 +371,14 @@ export const projects: Project[] = [
       { uz: 'Toshkent vaqti bo‘yicha eslatmalar va kunlik reja', en: 'Reminders and a daily agenda in Tashkent time' },
       { uz: 'Futbol natijalari va veb-qidiruv uchun tashqi vositalar', en: 'External tools for football fixtures and web search' },
     ],
-    cover: { kind: 'contour', seed: 23, icon: 'bot' },
+    cover: {
+      kind: 'sketch',
+      sketch: 'approval',
+      alt: {
+        uz: 'Chizma: kelgan xabar, AI tayyorlagan qoralama va yuborish, tahrirlash, bekor qilish tugmalari',
+        en: 'Drawing: an incoming message, the AI draft, and send, edit and cancel buttons',
+      },
+    },
     links: {},
     caseStudy: {
       idea: {
@@ -512,7 +528,14 @@ export const projects: Project[] = [
       { uz: 'Har kuni 19:00 da (Toshkent vaqti) dars', en: 'A daily lesson at 19:00 Tashkent time' },
       { uz: 'Faqat egasi foydalana oladi', en: 'Only the owner can use it' },
     ],
-    cover: { kind: 'contour', seed: 37, icon: 'graduation' },
+    cover: {
+      kind: 'sketch',
+      sketch: 'lesson',
+      alt: {
+        uz: 'Chizma: Pre-A1 dan C2 gacha ko‘tariladigan zinapoya, so‘z kartasi va 19:00 dagi dars',
+        en: 'Drawing: steps rising from Pre-A1 to C2, a word card and the 19:00 lesson',
+      },
+    },
     links: {},
     caseStudy: {
       idea: {
@@ -557,7 +580,14 @@ export const projects: Project[] = [
       { uz: 'API orqali ma’lumot yuklash', en: 'Loading data from an API' },
       { uz: 'Responsive dizayn', en: 'Responsive design' },
     ],
-    cover: { kind: 'contour', seed: 51, icon: 'shopping' },
+    cover: {
+      kind: 'sketch',
+      sketch: 'store',
+      alt: {
+        uz: 'Chizma: internet-do‘kon katalogi — qidiruv, savat va mahsulot kartalari',
+        en: 'Drawing: an online store catalogue with search, a cart and product cards',
+      },
+    },
     links: {},
     caseStudy: {
       idea: {
@@ -656,7 +686,14 @@ export const projects: Project[] = [
       { uz: 'Dengiz va tog‘ sayohatlari', en: 'Sea and mountain trips' },
       { uz: 'Tarixiy joylar va shahar turlari', en: 'Historic sites and city tours' },
     ],
-    cover: { kind: 'contour', seed: 78, icon: 'plane' },
+    cover: {
+      kind: 'sketch',
+      sketch: 'travel',
+      alt: {
+        uz: 'Chizma: dengiz, tog‘ va tarixiy shahar turlari kartalari',
+        en: 'Drawing: tour cards for the sea, the mountains and a historic city',
+      },
+    },
     links: {},
     caseStudy: {
       idea: {
@@ -694,7 +731,14 @@ export const projects: Project[] = [
       { uz: 'O‘zbek tilidagi ovoz va subtitrlar', en: 'Uzbek voice-over and subtitles' },
       { uz: '1080 × 1920 vertikal format', en: '1080 × 1920 vertical format' },
     ],
-    cover: { kind: 'contour', seed: 92, icon: 'clapperboard' },
+    cover: {
+      kind: 'sketch',
+      sketch: 'video',
+      alt: {
+        uz: 'Chizma: ikki jamoani taqqoslaydigan vertikal video, yonida ovoz va subtitrlar',
+        en: 'Drawing: a vertical video comparing two teams, with voice and subtitles beside it',
+      },
+    },
     links: {},
     caseStudy: {
       idea: {
