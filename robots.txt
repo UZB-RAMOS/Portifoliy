@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sayt domeni ma'lum bo'lgach, sitemap manzilini qo'shing:
+# Sitemap: https://SIZNING-DOMENINGIZ/sitemap.xml
